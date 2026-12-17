@@ -124,9 +124,10 @@ instasharp/
 
 ## Development
 
-Requirements: **Node.js 22+**, npm. For the E2E test: **Google Chrome** and `ffmpeg` on
-PATH (only to synthesize the 4 s fixture clip). Building the APK locally additionally
-needs JDK 21 + Android SDK platform 35 — or just use GitHub Actions.
+Requirements: **Node.js 22+**, npm, and **Google Chrome** for the E2E test. The
+deterministic 4 s test clip is committed, so E2E runs offline; `ffmpeg` is only needed if
+you want to regenerate it (`npm run fixture -- --force`). Building the APK locally
+additionally needs JDK 21 + Android SDK platform 35 — or just use GitHub Actions.
 
 ```bash
 npm install

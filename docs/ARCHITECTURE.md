@@ -57,7 +57,7 @@ There is **no backend**. The site is static files; the APK bundles the same stat
 | `scripts/fetch-ffmpeg-core.mjs` | Copies `ffmpeg-core.js` + `ffmpeg-core.wasm` from `@ffmpeg/core` (ESM build) into `public/ffmpeg/` before dev/build. |
 | `scripts/generate-icons.mjs` | Renders PWA PNG icons from the SVG logo with sharp. |
 | `scripts/generate-android-assets.mjs` | Renders Android launcher icons (legacy, round, adaptive foreground) and splash screens from the same SVGs. |
-| `scripts/make-fixture.mjs` | Creates the deterministic 4 s 720×1280@30 H.264/AAC E2E fixture with system FFmpeg. |
+| `scripts/make-fixture.mjs` | Creates the deterministic 4 s 720×1280@30 H.264/AAC E2E fixture with system FFmpeg (committed to the repo; regenerate with `npm run fixture -- --force`). |
 | `tests/e2e.mjs` | Playwright (real Chrome) end-to-end run against `vite preview`. |
 | `android/` | Capacitor 7 Android project (`com.instasharp.app`). |
 | `.github/workflows/` | `ci.yml` (build + browser E2E), `android.yml` (assemble debug APK + artifact), `pages.yml` (deploy web/PWA to GitHub Pages). |
@@ -158,5 +158,5 @@ measured value (4 decimals). It measures encode fidelity only — not Instagram'
   customize/reset → settings propagation → privacy content → mobile (390×844) layout and
   horizontal-overflow checks. Any console error, page error or failed assertion fails the
   run. Screenshots and `report.json` land in `tests/artifacts/e2e/`.
-- **CI:** `ci.yml` runs fixture generation + Chrome install + build + E2E on GitHub
-  runners. `android.yml` proves the APK compiles and uploads it.
+- **CI:** `ci.yml` runs Chrome install + build + E2E on GitHub runners using the committed
+  fixture. `android.yml` proves the APK compiles and uploads it.

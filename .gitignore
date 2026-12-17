@@ -1,7 +1,8 @@
 node_modules/
 dist/
 public/ffmpeg/
-tests/fixtures/
+tests/fixtures/*
+!tests/fixtures/sample.mp4
 tests/artifacts/
 *.local
 .env
