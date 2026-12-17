@@ -61,7 +61,7 @@ a real encode, a real SSIM pass, or an explicitly labelled estimate.
   specifications and cannot guarantee Instagram's final output. In the app, the highest-
   quality upload reminder is on by default.
 - **Single-threaded WebAssembly is slow.** On the E2E machine a 4 s 720×1280 30 fps clip
-  encoded in ~31 s (≈ 8× realtime) with libx264 `veryfast`. Larger/longer clips take
+  encoded in ~25 s (≈ 6× realtime) with libx264 `veryfast`. Larger/longer clips take
   proportionally longer and are bounded by device memory. Cancel is always available.
 - **HDR handling is honest, not magic.** HDR sources are tone-mapped to SDR BT.709 only
   when the local FFmpeg core exposes `zscale` + `tonemap`; otherwise a warning is shown
@@ -172,9 +172,10 @@ runs the entire studio with a deterministic 4 s 720×1280@30 H.264/AAC clip:
     screens.
 11. Any `console.error`, `pageerror`, failed request or failed assertion fails the run.
 
-Last local run: passed with no console/page errors in ~78 s (5.4 s probe, 31.4 s encode,
-5.0 s SSIM). Report + 20 screenshots in `tests/artifacts/e2e/` (gitignored, uploaded as
-the `e2e-report` artifact by `ci.yml`).
+Last local run: passed with no console/page errors in ~87 s (4.9 s probe, 25.4 s encode,
+5.0 s SSIM; measured SSIM 0.9964; export 1.5 MB, 17% smaller than the 1.8 MB source).
+Report + 20 screenshots in `tests/artifacts/e2e/` (gitignored, uploaded as the
+`e2e-report` artifact by `ci.yml`).
 
 ## GitHub Actions
 
