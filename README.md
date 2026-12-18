@@ -8,8 +8,7 @@ encode on-device, compare before/after and download the result — with no uploa
 account and no server.
 
 **Web/PWA:** https://obitoo2005.github.io/instasharp/
-**Android APK:** built by GitHub Actions (`instasharp-debug-apk` artifact on the latest
-[Android APK workflow run](../../actions/workflows/android.yml))
+**Android APK:** [download the latest debug APK](https://github.com/obitoo2005/instasharp/releases/latest) — assembled entirely by GitHub Actions
 **Docs:** [Architecture](docs/ARCHITECTURE.md) · [Privacy policy](PRIVACY.md) · [MIT License](LICENSE)
 
 ![InstaSharp Studio dashboard](docs/screenshots/studio.jpg)
@@ -182,7 +181,7 @@ Report + 20 screenshots in `tests/artifacts/e2e/` (gitignored, uploaded as the
 | Workflow | Trigger | Result |
 | --- | --- | --- |
 | `Web CI` (`ci.yml`) | push to `main`, PRs, manual | `npm ci` → fixture → Chrome → build → real-Chrome E2E → `e2e-report` artifact |
-| `Android APK` (`android.yml`) | push to `main` touching app/Android files, PRs, manual | Node 22 build → `cap sync` → JDK 21 → Android SDK 35 → `./gradlew assembleDebug` → **`instasharp-debug-apk`** artifact (`InstaSharp-1.0.0-debug.apk`) |
+| `Android APK` (`android.yml`) | push to `main` touching app/Android files, PRs, manual | Node 22 build → `cap sync` → JDK 21 → Android SDK 35 → `./gradlew assembleDebug` → **`instasharp-debug-apk`** artifact (`InstaSharp-1.0.0-debug.apk`) + [v1.0.0 release](https://github.com/obitoo2005/instasharp/releases/tag/v1.0.0) |
 | `Deploy web app to GitHub Pages` (`pages.yml`) | push to `main` touching web files, manual | production `dist/` deployed to GitHub Pages |
 
 To build locally on a machine with Java 21 + Android SDK 35:
